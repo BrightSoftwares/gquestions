@@ -74,15 +74,20 @@ def newSearch(browser,query):
     if lang== "en":
         browser.get("https://www.google.com?hl=en")
         searchbox = browser.find_element_by_xpath("//input[@aria-label='Search']")
+    elif lang== "fr":
+        browser.get("https://www.google.com?hl=fr")
+        searchbox = browser.find_element_by_xpath("//input[@aria-label='Recherche Google']")
     else:
         browser.get("https://www.google.com?hl=es")
         searchbox = browser.find_element_by_xpath("//input[@aria-label='Buscar']")
     
     searchbox.send_keys(query)
-    sleepBar(2)
+    sleepBar(20)
     tabNTimes()
     if lang== "en":
         searchbtn = browser.find_elements_by_xpath("//input[@aria-label='Google Search']")
+    elif lang== "fr":
+        searchbtn = browser.find_elements_by_xpath("//input[@aria-label='Recherche Google']")
     else:
     	searchbtn = browser.find_elements_by_xpath("//input[@aria-label='Buscar con Google']")
     try:
